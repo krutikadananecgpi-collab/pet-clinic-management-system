@@ -1,0 +1,16 @@
+# Optional: start MySQL 8 with Docker instead of installing it locally
+#   docker compose up -d
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: petclinic-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: pet_clinic_db
+      TZ: Asia/Kolkata
+    ports:
+      - "3306:3306"
+    volumes:
+      - petclinic-data:/var/lib/mysql
+volumes:
+  petclinic-data:
